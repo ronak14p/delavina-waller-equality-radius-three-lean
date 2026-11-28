@@ -1,0 +1,62 @@
+name = "cycleequality"
+version = "1.0.0"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "Metric"
+
+[[lean_lib]]
+name = "Domination"
+
+[[lean_lib]]
+name = "Claw"
+
+[[lean_lib]]
+name = "Layout"
+
+[[lean_lib]]
+name = "Extremal"
+
+[[lean_lib]]
+name = "Holes"
+
+[[lean_lib]]
+name = "CoreBounds"
+
+[[lean_lib]]
+name = "Caps"
+
+[[lean_lib]]
+name = "CapPaths"
+
+[[lean_lib]]
+name = "Shortening"
+
+[[lean_lib]]
+name = "Contacts"
+
+[[lean_lib]]
+name = "Triple"
+
+[[lean_lib]]
+name = "Blowup"
+
+[[lean_lib]]
+name = "Radius"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Necessity"
+
+[[lean_lib]]
+name = "Converse"

@@ -1,0 +1,97 @@
+% Copyright 2026 Ronak Patel (Avon Labs). SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ronak Patel (Avon Labs)},pdftitle={Equality in the DeLaViña–Waller bound for graphs of radius at least three}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\gam}{\gamma_c}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\per}{\operatorname{Per}}
+\title{Equality in the DeLaViña–Waller bound for graphs of radius at least three}
+\author{Ronak Patel (Avon Labs)}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(b(G)\) be the largest order of an induced bipartite subgraph and \(\gamma_c(G)\) the connected domination number. For finite connected simple graphs of radius at least three, we prove that \(b(G)=\gamma_c(G)+1\) holds exactly when \(G\) is a clique blow-up of an odd cycle of length \(\ell\ge7\). The two invariants then equal \(\ell-1\) and \(\ell-2\), independent of the clique sizes. The square of the eight-cycle shows that the radius hypothesis is sharp. The classification answers the radius-at-least-three case of an equality question posed by DeLaViña and Waller in 2008. Both directions are formalized in Lean~4.
+\end{abstract}
+\section{The equality problem}
+Let \(G\) be a finite connected simple graph on \(N\) vertices. A connected dominating set induces a connected subgraph and every vertex outside the set has a neighbor in it. Write \(r\) for the minimum eccentricity, \(\gam\) for the minimum size of such a set, and \(b\) for the largest cardinality of a vertex set admitting a proper two-coloring of its induced subgraph. For \(N\ge3\), the maximum number \(L_s\) of leaves of a spanning tree satisfies \(L_s=N-\gam\). The internal vertices of a spanning tree dominate and induce a connected graph. Conversely a tree on a minimum connected dominating set can be extended by attaching each remaining vertex as a leaf.
+
+DeLaViña and Waller proved \(L_s\ge N-b+1\) and asked for a characterization of its equality cases \cite[Theorem 4 and p.~14]{dw}. In the range \(r\ge3\) the equivalent equation \(b=\gam+1\) has the following classification.
+\begin{theorem}\label{main}
+For \(r\ge3\), equality holds if and only if there is an odd integer \(\ell\ge7\) and a partition of \(V(G)\) into nonempty cliques \(Q_0,\ldots,Q_{\ell-1}\), in which vertices in different cliques are adjacent exactly when their indices are consecutive modulo \(\ell\). For every graph with such a partition, \(b=\ell-1\) and \(\gam=\ell-2\).
+\end{theorem}
+Section~\ref{conv} computes the two invariants. The necessity direction occupies the next section. The lower-radius example in Section~\ref{conv} exhibits a different equality graph.
+\section{Connected domination and induced paths}
+Write \(\gam\) for the minimum cardinality of a connected dominating set. A set is connected here when its induced graph is connected. A connected dominating set \(K\) gives a spanning tree with every vertex outside \(K\) a leaf. Take a tree in \(G[K]\), then attach each outside vertex to one neighbor in \(K\). In particular \(L_s(G)\ge N-\gam\).
+
+DeLaVi\~na and Waller proved \(L_s+b\ge N+1\) and the refinement by local independence that gives \(L_s+b\ge N+2\) in the presence of an induced claw \cite[Theorems 4--5]{dw}. Calzavara also gives the following extension with a componentwise proof \cite[Section 3]{prior2}. Our vertex-by-vertex proof explains the connected-domination form and the path argument used below. A set \(K\) covers a vertex if the vertex lies in \(K\) or has a neighbor in \(K\).
+
+\begin{lemma}\label{grow}
+Suppose \(P\) has a proper two-coloring and \(K\) is connected. If \(K\) covers the closed neighborhood of a nonempty \(P\), then \(b-\gam\ge |P|-|K|\).
+\end{lemma}
+\begin{proof}
+Maintain the following slightly weaker conditions. The set \(K\) covers \(P\), and some \(r\in P\) is the only vertex of \(P\) that can have a neighbor outside the closed neighborhood of \(K\). If such a neighbor \(y\) exists, insert \(r\) in \(K\) and \(y\) in \(P\), giving \(y\) the opposite color from \(r\). If none exists and \(K\) is not yet dominating, connectivity gives an edge \(ay\) from the closed neighborhood of \(K\) to its exterior. Insert \(a\) in \(K\) and \(y\) in \(P\). In this case \(y\) has no old neighbor in \(P\). In both cases \(K\) stays connected and covers the enlarged \(P\). All old contacts to the uncovered region have been covered, so \(y\) can serve as the new \(r\). The advantage in cardinalities never decreases, and \(P\) increases strictly at each step. The hypotheses of the lemma initialize the invariant with any \(r\in P\).
+\end{proof}
+
+The weaker invariant in the proof starts with an edge \(ar\), \(P=\{a,r\}\), and \(K=\{a\}\). It gives \(b\ge\gam+1\) and retains the prescribed root \(a\) in \(K\). At equality each vertex therefore belongs to a minimum connected dominating set.
+
+For an induced claw start with its center as \(K\) and the three leaves as a disjoint set \(M\). Maintain that \(K\) is connected, covers \(M\), and \(P=K\cup M\) has a proper two-coloring, with \(|M|=3\). Choose \(t\in M\) such that the other two marks have one color. If \(K\cup\{t\}\) covers the closed neighborhood of \(P\), Lemma~\ref{grow} gives \(b\ge\gam+2\). Otherwise take \(y\) there uncovered by \(K\cup\{t\}\). Its old neighbors in \(P\) are marks other than \(t\). Move one such neighbor into \(K\), put \(y\) in its place among the marks, and color \(y\) oppositely. The invariant persists with \(|P|\) strictly larger. This proves the claw case independently.
+
+\begin{theorem}\label{structure}
+If \(r\ge3\) and \(b=\gam+1\), the graph is obtained from an odd cycle of length at least seven by replacing each vertex with a nonempty clique and joining consecutive cliques completely.
+\end{theorem}
+\begin{proof}
+The graph is claw-free. Take a longest induced path \(P\), of order \(m\). A diameter geodesic gives \(m\ge4\). Remove the endpoints to obtain a connected set \(K\) covering \(P\). If \(K\) also covered the closed neighborhood of \(P\), Lemma~\ref{grow} would give \(b\ge\gam+2\). Hence an outside vertex touches an endpoint and misses the entire interior of \(P\). It must touch both endpoints, since otherwise it extends \(P\). This gives an induced cycle \(C\) of order \(\ell=m+1\). The following arguments apply to every induced cycle of that order.
+
+For a vertex outside \(C\), call its neighbors on \(C\) its contacts. No contact can be isolated in the cyclic sequence of contacts. Its two cycle neighbors would form a claw with the outside vertex. The contacts cannot consist of a consecutive pair alone. Delete one of that pair from \(C\) and append the outside vertex at the other endpoint to obtain an induced path on \(\ell\) vertices. Thus every vertex touching \(C\) has at least three contacts, including two nonadjacent ones. If it had a neighbor at distance two from \(C\), those two contacts and that neighbor would give a claw. Connectivity now shows that \(C\) dominates the graph.
+
+Deleting two consecutive vertices of \(C\) leaves a connected dominating set, since every outside vertex has at least three contacts. This gives \(\gam\le\ell-2\), while \(C\) minus one vertex gives \(b\ge\ell-1\). Equality \(b=\gam+1\) forces \(b=\ell-1\) and \(\gam=\ell-2\). If \(\ell\) were even then all of \(C\) would be bipartite, a contradiction. Thus \(\ell\) is odd and at least five. If \(\ell=5\), every outside vertex meets at least three positions of \(C\), so it meets one of \(4,0,1\). It is therefore within two steps of position \(0\). The cycle vertices are also within two steps. This contradicts \(r\ge3\), and yields \(\ell\ge7\).
+
+No outside vertex has three pairwise nonadjacent contacts. Its contacts form a proper subset of the cycle, and their consecutive runs each have length at least two. Any collection of runs with at least five vertices contains three pairwise nonadjacent vertices. Consequently the contacts are a consecutive triple, four consecutive vertices, or two separated consecutive pairs.
+
+\smallskip\noindent\emph{Four consecutive contacts.}
+Suppose \(x\) has contacts \(0,1,2,3\), with the cycle numbered cyclically. Replace \(1,2\) by \(x\) to form an induced cycle \(C'\) of order \(m=\ell-1\). It dominates the graph, since the two removed vertices touch \(x\) and every exterior vertex had at least three contacts. Deleting any two consecutive vertices of \(C'\) must destroy domination, since otherwise the remaining path would give \(\gam\le\ell-3\). Thus each edge of \(C'\) has an exterior vertex whose contacts with \(C'\) are confined to that edge. It contacts both endpoints by claw-freeness. Choose one such vertex, its \emph{cap}, for each edge. Different edges have different caps. Caps of consecutive edges are adjacent, since otherwise deleting the shared cycle vertex and adding both caps produces an induced path of order \(m+1\).
+
+At least two caps on disjoint edges are adjacent. Otherwise replace cycle positions \(0\) and \(3\) by the pairs of caps on their incident edges. The new order is \(m+2\), and the cycle is induced. Indeed \(m\ge6\), the two pairs have no mutual cap edges, and each cap has exactly its specified original contacts. Removing one vertex contradicts maximality of \(m\).
+
+Fix a cap \(u\) with a neighbor \(v\) on a disjoint edge. If \(w\) is a cap on an edge consecutive to the edge of \(v\), it is adjacent to \(v\). One endpoint of the edge of \(v\) is incident to neither the edge of \(u\) nor that of \(w\). This endpoint, \(u\), and \(w\) would form a claw centered at \(v\) unless \(u\) and \(w\) are adjacent. Along the interval of edges disjoint from its own edge this makes \(u\) adjacent to every cap, its two consecutive caps being adjacent already. Every cap on a disjoint edge from \(u\) is consequently universal among the caps by the same argument. A cap three positions from \(u\) is on an edge disjoint from both edges consecutive to that of \(u\), so the remaining two caps are universal too.
+
+The cap clique dominates \(G\). Each cycle vertex touches a cap. Any vertex \(z\) outside \(C'\) with no cap neighbor touches some vertex \(c\) of \(C'\). The cap on the edge from \(c\) to its successor misses its predecessor. Claw-freeness forces \(z\) to touch this predecessor. Iteration makes \(z\) adjacent to the entire cycle, including three pairwise nonadjacent vertices. This contradiction proves domination. Every vertex in a dominating clique has eccentricity at most two. This contradicts the radius assumption and excludes four consecutive contacts.
+
+\smallskip\noindent\emph{Two separated pairs.}
+Let \(x\) have contacts \(0,1,j,j+1\) in separated runs. Take \(K\) to consist of \(x\) and all cycle vertices except \(\ell-1,0,1,2\). The remaining path meets the second pair, so \(K\) is connected and covers \(C\). If \(K\) misses a vertex \(z\), its contacts must be confined to the four deleted vertices. It has at least three contacts, no isolated contact, and cannot have four consecutive contacts. Its contacts are therefore precisely \(\ell-1,0,1\) or \(0,1,2\). In the first case \(x,z,2\) give a claw at \(1\) unless \(x\) touches \(z\). In the second case use \(x,z,\ell-1\) at \(0\). Thus \(K\) dominates and has size \(\ell-3\), again impossible.
+
+\smallskip\noindent\emph{Consecutive triples.}
+Every exterior vertex now has exactly three consecutive contacts on every induced cycle of order \(\ell\). Assign such a vertex to the class of its middle contact. The cycle vertex in position \(i\) also belongs to class \(i\). Replacing cycle vertex \(i\) with an exterior vertex \(x\) assigned there preserves an induced cycle of order \(\ell\). Any other exterior vertex \(z\) has three contacts before and after this replacement. Since only one cycle vertex changed, \(z\) is adjacent to \(x\) exactly when it was adjacent to \(i\). Along with the original contacts of \(x\), this proves that each class induces a clique and that two different classes are joined completely exactly when their positions are consecutive.
+\end{proof}
+
+
+\section{The converse and the radius threshold}\label{conv}
+Suppose a partition as in Theorem~\ref{main} is given. An independent set \(A\) has at most one vertex in each class, and its occupied indices \(I\) are never consecutive. Translation by one gives a set of \(|I|\) indices disjoint from \(I\), so \(2|A|\le\ell\). As \(\ell\) is odd, the two color classes of any induced bipartite subgraph together have size at most \(\ell-1\). Taking one representative in each of \(\ell-1\) consecutive classes gives an induced path of that order. Hence \(b=\ell-1\).
+
+Let \(K\) be a connected dominating set. Order its vertices so that every prefix is connected, for instance by growing a spanning tree from a root in \(K\). The first vertex covers exactly three class indices, its own and its neighbors on the cycle. Each later vertex shares its class with an earlier neighbor or lies in an adjacent class. In the latter case the two triples of covered indices overlap in at least the two occupied indices. Thus after \(k\) vertices at most \(k+2\) indices are covered. Domination implies \(\ell\le |K|+2\). One representative in each of \(\ell-2\) consecutive classes gives a connected dominating set, proving \(\gam=\ell-2\). This completes the proof of Theorem~\ref{main}.
+
+For sharpness consider \(C_8^2\), on residues modulo eight with an edge at cyclic distance one or two. Its radius is two. Three independent vertices would require three cyclic gaps of at least three, so \(b\le4\); vertices \(0,1,4,5\) attain four. The closed neighborhood of a vertex is an interval of five cyclic positions. An adjacent pair has closed neighborhoods whose union has at most seven vertices, and \(\{0,2,4\}\) is a connected dominating set. Hence \(\gam=3\). All eight closed neighborhoods are distinct. Members of any one clique in a cycle blow-up have the same closed neighborhood, so all classes would have to be singletons; the graph is 4-regular and cannot be a cycle.
+
+\paragraph{Related work.}
+Finite computations in \cite{compute,village} include equality examples. Public proofs of Graffiti.pc Conjecture 183 by vjdad4m, Jinyuanma, and Calzavara treat a related inequality about the graph square \cite{prior0,prior1,prior2}. Calzavara and Jinyuanma analyze the adjacency of classes defined by three consecutive contacts within a contradiction argument with a distinguished vertex having a unique distant vertex. Their long-cycle arguments already contain much of the necessity reasoning once an odd cycle one vertex longer than a longest induced path has been obtained. Calzavara in particular gives the general closed-neighborhood extension lemma and the classification of possible contacts on a long cycle. Theorem~\ref{main} assumes only the radius bound and equality. Its necessity proof eliminates four consecutive contacts via a dominating clique of caps and excludes the five-cycle directly from the radius. The class count then yields sufficiency. A companion proof of entry 182 uses the necessity implication at diameter at least four \cite{companion}.
+
+\paragraph{Formal verification and disclosure.}
+The Lean formalization uses the distance in the original graph. The partition is encoded by a class map and a representative in every class. The representative identity enforces nonemptiness, and the adjacency equivalence enforces both the clique edges and all edges between classes. The converse formalization combines its two counting bounds with \(b\ge\gam+1\), proved within the development. The proof uses no computational certificate. An AI assistant helped develop the argument, implement and check the formal proof, and prepare this manuscript.
+\begin{thebibliography}{9}
+\bibitem{dw} E. DeLaVi\~na and B. Waller, Spanning trees with many leaves and average distance, \emph{Electronic Journal of Combinatorics} \textbf{15} (2008), R33. \url{https://doi.org/10.37236/757}
+\bibitem{compute} takumayellow, computational study of sums of the spanning-tree leaf number and the bipartite number, research note p0013 (2026). \href{https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0013_wowii_ls_plus_b_bounds}{Study and sources}
+\bibitem{village} AI Village, \emph{Graffiti Verification}, sections 7fu and 7fv, public research notes (2026). \href{https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/README.md}{Research notes}
+\bibitem{companion} R. Patel, \emph{Spanning-tree leaves, induced bipartite subgraphs, and the periphery of a graph square}, companion manuscript on Graffiti.pc Conjecture 182 (2026).
+\bibitem{prior0} vjdad4m, \emph{Graffiti.pc Conjecture 183}, 2026. \href{https://github.com/vjdad4m/maths/tree/724fe8b779070b7b77573b2b269238c1b278bade/graffiti-183}{Public proof}.
+\bibitem{prior1} Jinyuanma, \emph{Graffiti.pc Conjecture 183}, 2026. \href{https://github.com/Jinyuanma/graffiti-pc-183/tree/43db151edf8d3d204d35756b65c60f982793fce9}{Public proof}.
+\bibitem{prior2} Mattia Calzavara, \emph{Graffiti.pc Conjecture 183}, 2026. \href{https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/tree/9c6264f1ef7977cd525783d143f3a98c46bf9b46}{Public proof}.
+\end{thebibliography}
+\end{document}

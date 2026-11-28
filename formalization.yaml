@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: Equality in the DeLaViña–Waller bound for graphs of radius at least three
+  description: A two-sided classification of finite connected equality graphs of radius at least three
+    and exact invariant values for odd cycles of nonempty cliques.
+  authors:
+  - Ronak Patel (Avon Labs)
+  responsible_maintainers:
+  - Ronak Patel (Avon Labs)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C05
+  - 05C12
+  - 05C69
+sources:
+- title: Equality in the DeLaViña–Waller bound for graphs of radius at least three
+  authors:
+  - Ronak Patel (Avon Labs)
+  type: original-proof
+  relationship: other
+  location: Accompanying manuscript, paper.pdf
+- title: Spanning Trees with Many Leaves and Average Distance
+  authors:
+  - Ermelinda DeLaViña
+  - Bill Waller
+  type: journal article
+  relationship: background
+  location: https://doi.org/10.37236/757
+- title: Computational study of spanning-tree leaf number plus bipartite number, p0013
+  type: research note
+  relationship: background
+  location: https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0013_wowii_ls_plus_b_bounds
+- title: Graffiti Verification, sections 7fu and 7fv
+  type: research notes
+  relationship: background
+  location: https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/README.md
+- title: Spanning-tree leaves, induced bipartite subgraphs, and the periphery of a graph square
+  authors:
+  - Ronak Patel (Avon Labs)
+  type: companion manuscript
+  relationship: background
+  location: Companion manuscript on Graffiti.pc Conjecture 182 (2026).
+- title: Earlier public proof of Graffiti.pc Conjecture 183
+  authors:
+  - vjdad4m
+  type: public proof
+  relationship: background
+  location: https://github.com/vjdad4m/maths/tree/724fe8b779070b7b77573b2b269238c1b278bade/graffiti-183
+- title: Earlier public proof of Graffiti.pc Conjecture 183
+  authors:
+  - Jinyuanma
+  type: public proof
+  relationship: background
+  location: https://github.com/Jinyuanma/graffiti-pc-183/tree/43db151edf8d3d204d35756b65c60f982793fce9
+- title: Earlier public proof of Graffiti.pc Conjecture 183
+  authors:
+  - Mattia Calzavara
+  type: public proof
+  relationship: background
+  location: https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/tree/9c6264f1ef7977cd525783d143f3a98c46bf9b46
+related_formalizations: []
+status:
+  scope: Both directions of equality in Theorem 4 for finite connected simple graphs of radius at least
+    three.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: Codex
+    tool_setup: Graph enumeration during discovery, structural proof development, Lean 4, leanchecker,
+      and Comparator.
+    cost:
+      wall_time: Less than one day
+      spend_usd: not tracked
+      hardware: Local workstation
+    prompting_notes: Find and formally verify a solution to an open mathematical problem.
+  spend_usd: not tracked
+  notes: An AI assistant helped develop the argument, implement and check the proof, and prepare the manuscript.
+fidelity:
+  divergences: The original authors posed the unrestricted equality question. Here the classification
+    has the explicit hypothesis that the radius is at least three.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Local formal verification. Independent human peer review is pending.
+alignment:
+  namespace: SquarePeriphery
+  statements:
+  - source: Theorem 1, classification
+    lean: SquarePeriphery.equality_iff_odd_cycle_classes
+    module: Solution
+    status: proved
+    note: Necessary and sufficient condition.
+  - source: Theorem 1, invariant formulas
+    lean: SquarePeriphery.invariants_of_odd_cycle_classes
+    module: Converse
+    status: proved
+    note: Exact maximum bipartite order and minimum connected dominating order.
+acknowledgements: Lean and Mathlib contributors.
