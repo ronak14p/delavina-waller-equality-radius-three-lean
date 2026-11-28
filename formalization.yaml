@@ -26,39 +26,39 @@ sources:
   authors:
   - Ermelinda DeLaViña
   - Bill Waller
-  type: journal article
+  type: paper
   relationship: background
   location: https://doi.org/10.37236/757
 - title: Computational study of spanning-tree leaf number plus bipartite number, p0013
-  type: research note
+  type: other
   relationship: background
   location: https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0013_wowii_ls_plus_b_bounds
 - title: Graffiti Verification, sections 7fu and 7fv
-  type: research notes
+  type: other
   relationship: background
   location: https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/README.md
 - title: Spanning-tree leaves, induced bipartite subgraphs, and the periphery of a graph square
   authors:
   - Ronak Patel (Avon Labs)
-  type: companion manuscript
+  type: other
   relationship: background
   location: Companion manuscript on Graffiti.pc Conjecture 182 (2026).
 - title: Earlier public proof of Graffiti.pc Conjecture 183
   authors:
   - vjdad4m
-  type: public proof
+  type: other
   relationship: background
   location: https://github.com/vjdad4m/maths/tree/724fe8b779070b7b77573b2b269238c1b278bade/graffiti-183
 - title: Earlier public proof of Graffiti.pc Conjecture 183
   authors:
   - Jinyuanma
-  type: public proof
+  type: other
   relationship: background
   location: https://github.com/Jinyuanma/graffiti-pc-183/tree/43db151edf8d3d204d35756b65c60f982793fce9
 - title: Earlier public proof of Graffiti.pc Conjecture 183
   authors:
   - Mattia Calzavara
-  type: public proof
+  type: other
   relationship: background
   location: https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/tree/9c6264f1ef7977cd525783d143f3a98c46bf9b46
 related_formalizations: []

@@ -13,7 +13,7 @@ The square of the eight-cycle has radius two, $b=4$ and $\gamma_c=3$. Its eight 
 | equality_iff_odd_cycle_classes | Both directions of the classification for finite connected simple graphs of radius at least three. |
 | invariants_of_odd_cycle_classes | The two exact invariant values for every odd cycle of cliques of length at least seven. |
 
-The class map has a representative in each class. Its adjacency equivalence describes all edges. The modular proof obtains the necessary partition in Necessity.lean and counts independent and connected dominating sets in Converse.lean. Challenge.lean proves both results from a single Mathlib import. The argument is structural and uses no computational certificates. [Main equivalence](Solution.lean) · [Converse and counts](Converse.lean) · [Necessity](Necessity.lean) · [Standalone proof](Challenge.lean)
+The class map has a representative in each class. Its adjacency equivalence describes all edges. The modular proof obtains the necessary partition in Necessity.lean and counts independent and connected dominating sets in Converse.lean. Challenge.lean states both comparison targets from a single Mathlib import, using two private module-local assumptions. The argument is structural and uses no computational certificates. [Main equivalence](Solution.lean) · [Converse and counts](Converse.lean) · [Necessity](Necessity.lean) · [Comparison statements](Challenge.lean)
 
 ## Reproduction
 
@@ -23,11 +23,12 @@ Use the toolchain in lean-toolchain and the Mathlib revision in lake-manifest.js
 sha256sum -c SHA256SUMS.txt
 lake exe cache get Mathlib.Combinatorics.SimpleGraph.Acyclic
 lake build
-lake env leanchecker --fresh -v Metric Domination Claw Layout Extremal Holes CoreBounds Caps CapPaths Shortening Contacts Triple Blowup Radius Necessity Converse Solution Challenge
+lake env leanchecker -v Metric Domination Claw Layout Extremal Holes CoreBounds Caps CapPaths Shortening Contacts Triple Blowup Radius Necessity Converse Solution Challenge
+lake env leanchecker --fresh -v Solution
 lake env lake comparator
 ~~~
 
-Both declarations use only propext, Classical.choice and Quot.sound. Each declaration is printed with its axioms in both the standalone and modular builds.
+Solution.lean prints the axiom dependencies of both proved declarations. Each depends only on propext, Classical.choice and Quot.sound. Comparator checks their types against the separate Challenge module and checks the solution against this axiom list.
 
 ## Prior work
 
